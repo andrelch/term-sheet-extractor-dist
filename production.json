@@ -1,17 +1,17 @@
 {
   "schemaVersion": 1,
   "channel": "production",
-  "version": "0.3.44",
-  "release": "146a88152c0dca86eef10cf9c765894fc35fb797",
-  "builtAt": "2026-11-24T22:22:01.276Z",
+  "version": "0.3.45",
+  "release": "94bcf80b26795d72136e9258c35bfeadef2fd8bb",
+  "builtAt": "2026-12-03T13:11:31.419Z",
   "minimumUpdaterVersion": "1.0.0",
   "databaseCompatibility": 1,
   "rollbackSafe": true,
   "artifact": {
-    "url": "https://github.com/andrelch/term-sheet-extractor-dist/releases/download/server-v0.3.44/term-sheet-server-0.3.44.tar.gz",
-    "sha256": "ba5a7740a5a2a0572d6778f9bdbf203ecbc4101beac565f7d5cdd58a50b85133",
-    "size": 477980929
+    "url": "https://github.com/andrelch/term-sheet-extractor-dist/releases/download/server-v0.3.45/term-sheet-server-0.3.45.tar.gz",
+    "sha256": "770873942355d2aa52961f8cba79c3945045bbd7cc4a0fbafa3e14c6db6764fd",
+    "size": 478240898
   },
   "signatureAlgorithm": "RSA-SHA256",
-  "signature": "DD7/JmHKBX4S3lTi8JypYbRO40Dzrtbba4C3HrxYoJstiUt5faQxzruwgl8SZClAcWXcrVcON2Y2VT9eO8SjeKzDd9mjLi7QhHy2Z9YOplEvmmsvl1dPpPgkdxXJVYpPt7YvLeJFoCDBu3PLTa9jppUxx5P1n4uFXpwsRefIGibZ5QYluJtUotvPdFRZnXaa72Sx1gxNNmEMcqIF8gMDuSzwp3Oz8scoDFqzK1c3ZCFNuCQfIYYj9TbAL4Wz/0ImAh+z3z/LR0r47zPFGqLfjlCBW7nzDptfxfq4TveTHrezr9yMGIe6+A8GvYx83vtIVod+xRmHFPARne4btKVrBEZWiQI7Pv7Cx2KbatInTq3wAhXXrGYuHYt98OUi5PE0/hWcxCJ2URAY0n/Bx+KVPnqH/34n0fnIjvfB0mwPz4REWb6sOnzWtZGLK7uo2f7Fw4ru06EjxWdWXNiW+8qbLWo0EX8AHTytA7kdG9+QGet+gFk1XLzZN1hCf5iSpaww"
+  "signature": "LKKDwzpdJjNfPenA6hxkUPO8f1tE2chSZ386cGE4J7Q0l1vkYx/xM008jT4OvZpjVEWcXCbn78VbXbxx+kaXVtf1pzpMsU2yCImgeCrBZ1TjojvusAWX/bC18+rjrwfLi/IC++koQtqE3Jth8o/AkDYl0ZZOgqSxdQFFjIynuAfrGAiEX5Fw1J6FqNueJiHoNbqWlga4K/DYkU7HbPFaZTieAJHK2jV0O4K/ZBv4QuXGEH5uefx2QB/80b9Q5IQWhTaHb1mxgv/+//wQUEOTBm8HPRUi3e5+TpfVtkktDHGkvu+nlVzsN+cdtS1BwZb8veJ0SBWILsU3VUxuopK7hW3bytdLNhcJvG9oUAuhE2l7N5dOuX4qc7L4CIA9eiLZWyB8KjO8stAh81iWoyIy2zGn2DDJ3lnog3o0ra0EC0gYMB1QXcpRiFY6NrkfCYZ7Cv114li6c4cSBDuHS0lS2xwZ5iH1svL/ayJ7FZ2hgU/BX+kUAfDABhy3No1xyujt"
 }
