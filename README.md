@@ -183,8 +183,8 @@ to reach `nssm.cc` or GitHub, first transfer the approved archives described und
 Press Enter to use the normal online path.
 
 ```powershell
-$bootstrapUrl = "https://github.com/andrelch/term-sheet-extractor-dist/releases/download/server-v0.3.45/term-sheet-bootstrap-0.3.45.zip"
-$bootstrapChecksumUrl = "https://github.com/andrelch/term-sheet-extractor-dist/releases/download/server-v0.3.45/term-sheet-bootstrap-0.3.45.zip.sha256"
+$bootstrapUrl = "https://github.com/andrelch/term-sheet-extractor-dist/releases/download/server-v0.3.46/term-sheet-bootstrap-0.3.46.zip"
+$bootstrapChecksumUrl = "https://github.com/andrelch/term-sheet-extractor-dist/releases/download/server-v0.3.46/term-sheet-bootstrap-0.3.46.zip.sha256"
 $manifestUri = "https://raw.githubusercontent.com/andrelch/term-sheet-extractor-dist/main/production.json"
 $publishedFingerprint = "54ce5bf97695f05fa2223e6e8320d4b91445513e7210028863136e8faa833217".ToLowerInvariant()
 $offlinePrerequisiteDirectory = Read-Host "Offline NSSM/Caddy folder (press Enter to download them now)"
@@ -192,10 +192,10 @@ $offlinePrerequisiteDirectory = Read-Host "Offline NSSM/Caddy folder (press Ente
 if (Test-Path -LiteralPath (Join-Path $PWD "preflight-connectivity.ps1") -PathType Leaf) {
   $packageDirectory = $PWD.Path
 } else {
-  $downloadRoot = Join-Path $PWD "term-sheet-bootstrap-0.3.45-download"
-  $bootstrapZip = Join-Path $downloadRoot "term-sheet-bootstrap-0.3.45.zip"
+  $downloadRoot = Join-Path $PWD "term-sheet-bootstrap-0.3.46-download"
+  $bootstrapZip = Join-Path $downloadRoot "term-sheet-bootstrap-0.3.46.zip"
   $bootstrapChecksum = "$bootstrapZip.sha256"
-  $packageDirectory = Join-Path $downloadRoot "term-sheet-bootstrap-0.3.45"
+  $packageDirectory = Join-Path $downloadRoot "term-sheet-bootstrap-0.3.46"
   New-Item -ItemType Directory -Path $downloadRoot -Force | Out-Null
   for ($attempt = 1; $attempt -le 3; $attempt++) {
     try {
@@ -988,6 +988,40 @@ installation used a custom `StateRoot`; inspect the scheduled task action for it
 ```powershell
 (Get-ScheduledTask -TaskName "WinnerZone Term Sheet Updater").Actions
 ```
+
+## Problem reports
+
+For a problem inside the app (a wrong value, an import that drops a column, a page that misbehaves),
+the person who saw it should press **Report a problem**. That is the life-buoy button in the header,
+or Ctrl+K and "Report a problem". It saves `problem-report-<date>-<time>.zip` to their Downloads
+folder. Nothing is uploaded; they send the file on themselves.
+
+The zip holds:
+
+- `README.txt`: what is in the zip and what was left out;
+- `report.json`: the version and mode, the page, the user's description, recent browser errors,
+  readiness and queue counts. For the open document or the selected trades it adds status, error
+  message, page character counts (an empty page shows as unread), extraction runs, review flags and
+  job history;
+- `logs/`: the error log, only when the reporter holds the technical-operator capability. On the
+  desktop launcher's local workspace that is always the user, so the report also carries
+  `launcher.log`, `local-application.log` (with the previous session's) and `postgres.log`. Database
+  passwords, the workspace key, provider keys, tokens and the Windows account name are masked;
+- `files/`: the source files. With them, `report.json` also carries the extracted values, check
+  messages, repair details and routing decision. All of this is included only when the reporter
+  ticks the box, because it is client data. Without it, documents are named only by filename, ISIN
+  and issuer.
+
+With the box ticked, each document's values are released only after a
+`support.problem_report_values_released` audit event is written for it, and each attached file only
+after its `document.downloaded` event. A document whose event cannot be written keeps its values
+(or file) out, and `README.txt` and `report.json` (`attachments.valuesWithheld`) name it.
+
+A report covers at most 20 documents. The documents holding the selected trades come first, so an
+old register is not pushed out by newer documents on screen. `report.json` lists anything the cap
+left out under `omitted`.
+
+Every report writes a `support.problem_report_created` audit event with its counts.
 
 ## Getting help
 
